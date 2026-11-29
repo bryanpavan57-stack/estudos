@@ -42,14 +42,15 @@
             tbCategoria = new TextBox();
             tbNome = new TextBox();
             tabPage2 = new TabPage();
+            btAdicionar = new Button();
             dgPedidos = new DataGridView();
             label8 = new Label();
             label7 = new Label();
-            btLimparPedido = new Button();
-            btFinalizar = new Button();
-            lblTotal = new Label();
+            btLimparPed = new Button();
+            btFinalizarPed = new Button();
+            lblTotalPed = new Label();
             lblEstoque = new Label();
-            lblPreco = new Label();
+            lblMensagemPed = new Label();
             tbCliente = new TextBox();
             tbQuant = new TextBox();
             label3 = new Label();
@@ -57,7 +58,7 @@
             label1 = new Label();
             cbProdutos = new ComboBox();
             dgItens = new DataGridView();
-            btAdicionar = new Button();
+            lblPreco = new Label();
             tabControl1.SuspendLayout();
             tabPage1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)dgLista).BeginInit();
@@ -192,15 +193,16 @@
             // 
             // tabPage2
             // 
+            tabPage2.Controls.Add(lblPreco);
             tabPage2.Controls.Add(btAdicionar);
             tabPage2.Controls.Add(dgPedidos);
             tabPage2.Controls.Add(label8);
             tabPage2.Controls.Add(label7);
-            tabPage2.Controls.Add(btLimparPedido);
-            tabPage2.Controls.Add(btFinalizar);
-            tabPage2.Controls.Add(lblTotal);
+            tabPage2.Controls.Add(btLimparPed);
+            tabPage2.Controls.Add(btFinalizarPed);
+            tabPage2.Controls.Add(lblTotalPed);
             tabPage2.Controls.Add(lblEstoque);
-            tabPage2.Controls.Add(lblPreco);
+            tabPage2.Controls.Add(lblMensagemPed);
             tabPage2.Controls.Add(tbCliente);
             tabPage2.Controls.Add(tbQuant);
             tabPage2.Controls.Add(label3);
@@ -215,6 +217,16 @@
             tabPage2.TabIndex = 1;
             tabPage2.Text = "Pedidos";
             tabPage2.UseVisualStyleBackColor = true;
+            // 
+            // btAdicionar
+            // 
+            btAdicionar.Location = new Point(283, 99);
+            btAdicionar.Name = "btAdicionar";
+            btAdicionar.Size = new Size(171, 21);
+            btAdicionar.TabIndex = 18;
+            btAdicionar.Text = "Adicionar";
+            btAdicionar.UseVisualStyleBackColor = true;
+            btAdicionar.Click += btAdicionar_Click;
             // 
             // dgPedidos
             // 
@@ -242,34 +254,34 @@
             label7.TabIndex = 15;
             label7.Text = "Novo pedido";
             // 
-            // btLimparPedido
+            // btLimparPed
             // 
-            btLimparPedido.Location = new Point(356, 186);
-            btLimparPedido.Name = "btLimparPedido";
-            btLimparPedido.Size = new Size(98, 23);
-            btLimparPedido.TabIndex = 14;
-            btLimparPedido.Text = "Limpar";
-            btLimparPedido.UseVisualStyleBackColor = true;
-            btLimparPedido.Click += button2_Click;
+            btLimparPed.Location = new Point(329, 186);
+            btLimparPed.Name = "btLimparPed";
+            btLimparPed.Size = new Size(125, 23);
+            btLimparPed.TabIndex = 14;
+            btLimparPed.Text = "Limpar Pedido";
+            btLimparPed.UseVisualStyleBackColor = true;
+            btLimparPed.Click += button2_Click;
             // 
-            // btFinalizar
+            // btFinalizarPed
             // 
-            btFinalizar.Location = new Point(202, 186);
-            btFinalizar.Name = "btFinalizar";
-            btFinalizar.Size = new Size(134, 23);
-            btFinalizar.TabIndex = 13;
-            btFinalizar.Text = "Finalizar pedido";
-            btFinalizar.UseVisualStyleBackColor = true;
-            btFinalizar.Click += button1_Click;
+            btFinalizarPed.Location = new Point(189, 186);
+            btFinalizarPed.Name = "btFinalizarPed";
+            btFinalizarPed.Size = new Size(134, 23);
+            btFinalizarPed.TabIndex = 13;
+            btFinalizarPed.Text = "Finalizar pedido";
+            btFinalizarPed.UseVisualStyleBackColor = true;
+            btFinalizarPed.Click += button1_Click;
             // 
-            // lblTotal
+            // lblTotalPed
             // 
-            lblTotal.AutoSize = true;
-            lblTotal.Location = new Point(15, 190);
-            lblTotal.Name = "lblTotal";
-            lblTotal.Size = new Size(36, 15);
-            lblTotal.TabIndex = 12;
-            lblTotal.Text = "Total:";
+            lblTotalPed.AutoSize = true;
+            lblTotalPed.Location = new Point(15, 190);
+            lblTotalPed.Name = "lblTotalPed";
+            lblTotalPed.Size = new Size(73, 15);
+            lblTotalPed.TabIndex = 12;
+            lblTotalPed.Text = "Total: R$0,00";
             // 
             // lblEstoque
             // 
@@ -280,14 +292,13 @@
             lblEstoque.TabIndex = 11;
             lblEstoque.Text = "Estoque:";
             // 
-            // lblPreco
+            // lblMensagemPed
             // 
-            lblPreco.AutoSize = true;
-            lblPreco.Location = new Point(283, 67);
-            lblPreco.Name = "lblPreco";
-            lblPreco.Size = new Size(40, 15);
-            lblPreco.TabIndex = 10;
-            lblPreco.Text = "Preço:";
+            lblMensagemPed.AutoSize = true;
+            lblMensagemPed.Location = new Point(283, 67);
+            lblMensagemPed.Name = "lblMensagemPed";
+            lblMensagemPed.Size = new Size(0, 15);
+            lblMensagemPed.TabIndex = 10;
             // 
             // tbCliente
             // 
@@ -346,15 +357,14 @@
             dgItens.Size = new Size(448, 45);
             dgItens.TabIndex = 0;
             // 
-            // btAdicionar
+            // lblPreco
             // 
-            btAdicionar.Location = new Point(283, 99);
-            btAdicionar.Name = "btAdicionar";
-            btAdicionar.Size = new Size(171, 21);
-            btAdicionar.TabIndex = 18;
-            btAdicionar.Text = "Adicionar";
-            btAdicionar.UseVisualStyleBackColor = true;
-            btAdicionar.Click += btAdicionar_Click;
+            lblPreco.AutoSize = true;
+            lblPreco.Location = new Point(289, 67);
+            lblPreco.Name = "lblPreco";
+            lblPreco.Size = new Size(40, 15);
+            lblPreco.TabIndex = 19;
+            lblPreco.Text = "Preço:";
             // 
             // Form1
             // 
@@ -397,15 +407,16 @@
         private Label label2;
         private Label label1;
         private Label lblEstoque;
-        private Label lblPreco;
+        private Label lblMensagemPed;
         private TextBox tbCliente;
         private TextBox tbQuant;
-        private Label lblTotal;
-        private Button btLimparPedido;
-        private Button btFinalizar;
+        private Label lblTotalPed;
+        private Button btLimparPed;
+        private Button btFinalizarPed;
         private Label label8;
         private Label label7;
         private DataGridView dgPedidos;
         private Button btAdicionar;
+        private Label lblPreco;
     }
 }

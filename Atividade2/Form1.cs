@@ -5,7 +5,9 @@ namespace Atividade2
     public partial class Form1 : Form
     {
         List<Produto> produtos = new List<Produto>();
-        List<Pedidos> pedidos = new List<Pedidos>();
+        List<ItemPedido> itemPedidos = new List<ItemPedido>();
+        List<Pedido> pedidos = new List<Pedido>();
+        int proximoCodigo = 1;
         public Form1()
         {
             InitializeComponent();
@@ -42,8 +44,8 @@ namespace Atividade2
             Produto p = new Produto();
 
             p.Nome = tbNome.Text.Trim();
-            p.preco = Preco;
-            p.Estoque = quantidade;
+            p.Preco = Preco;
+            p.Quantidade = quantidade;
             p.Categoria = tbCategoria.Text.Trim();
 
             produtos.Add(p);
@@ -77,7 +79,28 @@ namespace Atividade2
 
         private void btAdicionar_Click(object sender, EventArgs e)
         {
+            string nome = tbNome.Text;
+            string categoria = tbCategoria.Text;
 
+            if (nome == "" || categoria == "")
+            {
+                MessageBox.Show("´Preencha todos os campos!");
+                return;
+            }
+
+
+            ItemPedido existente = null;
+            foreach (ItemPedido item in itemPedidos)
+            {
+
+                {
+                    existente = item;
+                    break;
+                }
+            }
         }
+
+
+
     }
 }
