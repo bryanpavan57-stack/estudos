@@ -98,9 +98,5 @@ namespace Atividade2
                     break;
                 }
             }
-        }
-
-
-
     }
 }
