@@ -42,6 +42,9 @@
             tbCategoria = new TextBox();
             tbNome = new TextBox();
             tabPage2 = new TabPage();
+            lbExibirEstoque = new Label();
+            lbExibirPreco = new Label();
+            lblPreco = new Label();
             btAdicionar = new Button();
             dgPedidos = new DataGridView();
             label8 = new Label();
@@ -58,7 +61,6 @@
             label1 = new Label();
             cbProdutos = new ComboBox();
             dgItens = new DataGridView();
-            lblPreco = new Label();
             tabControl1.SuspendLayout();
             tabPage1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)dgLista).BeginInit();
@@ -71,10 +73,10 @@
             // 
             tabControl1.Controls.Add(tabPage1);
             tabControl1.Controls.Add(tabPage2);
-            tabControl1.Location = new Point(25, 12);
+            tabControl1.Location = new Point(12, 12);
             tabControl1.Name = "tabControl1";
             tabControl1.SelectedIndex = 0;
-            tabControl1.Size = new Size(698, 354);
+            tabControl1.Size = new Size(782, 413);
             tabControl1.TabIndex = 0;
             // 
             // tabPage1
@@ -93,7 +95,7 @@
             tabPage1.Location = new Point(4, 24);
             tabPage1.Name = "tabPage1";
             tabPage1.Padding = new Padding(3);
-            tabPage1.Size = new Size(690, 326);
+            tabPage1.Size = new Size(774, 385);
             tabPage1.TabIndex = 0;
             tabPage1.Text = "Produtos";
             tabPage1.UseVisualStyleBackColor = true;
@@ -193,6 +195,8 @@
             // 
             // tabPage2
             // 
+            tabPage2.Controls.Add(lbExibirEstoque);
+            tabPage2.Controls.Add(lbExibirPreco);
             tabPage2.Controls.Add(lblPreco);
             tabPage2.Controls.Add(btAdicionar);
             tabPage2.Controls.Add(dgPedidos);
@@ -213,10 +217,37 @@
             tabPage2.Location = new Point(4, 24);
             tabPage2.Name = "tabPage2";
             tabPage2.Padding = new Padding(3);
-            tabPage2.Size = new Size(690, 326);
+            tabPage2.Size = new Size(774, 385);
             tabPage2.TabIndex = 1;
             tabPage2.Text = "Pedidos";
             tabPage2.UseVisualStyleBackColor = true;
+            // 
+            // lbExibirEstoque
+            // 
+            lbExibirEstoque.AutoSize = true;
+            lbExibirEstoque.Location = new Point(445, 72);
+            lbExibirEstoque.Name = "lbExibirEstoque";
+            lbExibirEstoque.Size = new Size(38, 15);
+            lbExibirEstoque.TabIndex = 21;
+            lbExibirEstoque.Text = "label5";
+            // 
+            // lbExibirPreco
+            // 
+            lbExibirPreco.AutoSize = true;
+            lbExibirPreco.Location = new Point(335, 72);
+            lbExibirPreco.Name = "lbExibirPreco";
+            lbExibirPreco.Size = new Size(38, 15);
+            lbExibirPreco.TabIndex = 20;
+            lbExibirPreco.Text = "label4";
+            // 
+            // lblPreco
+            // 
+            lblPreco.AutoSize = true;
+            lblPreco.Location = new Point(289, 67);
+            lblPreco.Name = "lblPreco";
+            lblPreco.Size = new Size(40, 15);
+            lblPreco.TabIndex = 19;
+            lblPreco.Text = "Preço:";
             // 
             // btAdicionar
             // 
@@ -231,15 +262,15 @@
             // dgPedidos
             // 
             dgPedidos.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            dgPedidos.Location = new Point(6, 258);
+            dgPedidos.Location = new Point(6, 288);
             dgPedidos.Name = "dgPedidos";
-            dgPedidos.Size = new Size(448, 45);
+            dgPedidos.Size = new Size(433, 78);
             dgPedidos.TabIndex = 17;
             // 
             // label8
             // 
             label8.AutoSize = true;
-            label8.Location = new Point(6, 231);
+            label8.Location = new Point(6, 257);
             label8.Name = "label8";
             label8.Size = new Size(116, 15);
             label8.TabIndex = 16;
@@ -256,7 +287,7 @@
             // 
             // btLimparPed
             // 
-            btLimparPed.Location = new Point(329, 186);
+            btLimparPed.Location = new Point(329, 249);
             btLimparPed.Name = "btLimparPed";
             btLimparPed.Size = new Size(125, 23);
             btLimparPed.TabIndex = 14;
@@ -266,7 +297,7 @@
             // 
             // btFinalizarPed
             // 
-            btFinalizarPed.Location = new Point(189, 186);
+            btFinalizarPed.Location = new Point(185, 249);
             btFinalizarPed.Name = "btFinalizarPed";
             btFinalizarPed.Size = new Size(134, 23);
             btFinalizarPed.TabIndex = 13;
@@ -277,7 +308,7 @@
             // lblTotalPed
             // 
             lblTotalPed.AutoSize = true;
-            lblTotalPed.Location = new Point(15, 190);
+            lblTotalPed.Location = new Point(6, 222);
             lblTotalPed.Name = "lblTotalPed";
             lblTotalPed.Size = new Size(73, 15);
             lblTotalPed.TabIndex = 12;
@@ -348,23 +379,16 @@
             cbProdutos.Name = "cbProdutos";
             cbProdutos.Size = new Size(147, 23);
             cbProdutos.TabIndex = 1;
+            cbProdutos.TextChanged += cbProdutos_TextChanged;
+            cbProdutos.Click += cbProdutos_Click;
             // 
             // dgItens
             // 
             dgItens.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             dgItens.Location = new Point(6, 130);
             dgItens.Name = "dgItens";
-            dgItens.Size = new Size(448, 45);
+            dgItens.Size = new Size(433, 89);
             dgItens.TabIndex = 0;
-            // 
-            // lblPreco
-            // 
-            lblPreco.AutoSize = true;
-            lblPreco.Location = new Point(289, 67);
-            lblPreco.Name = "lblPreco";
-            lblPreco.Size = new Size(40, 15);
-            lblPreco.TabIndex = 19;
-            lblPreco.Text = "Preço:";
             // 
             // Form1
             // 
@@ -418,5 +442,7 @@
         private DataGridView dgPedidos;
         private Button btAdicionar;
         private Label lblPreco;
+        private Label lbExibirEstoque;
+        private Label lbExibirPreco;
     }
 }
